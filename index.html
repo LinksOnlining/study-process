@@ -1,47 +1,368 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<title>林雨桐</title>
-<style>
-img {
-  width: 100px;
-height: 100px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>灰影照片素材库</title>
+  <style>
+    :root {
+      --light: #D0D0D0;
+      --mid: #555555;
+      --dark: #010101;
+    }
 
-overflow: hidden;
-}
-</style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+      color: var(--dark);
+      background: linear-gradient(135deg, var(--light) 0%, #eeeeee 45%, var(--mid) 100%);
+    }
+
+    header {
+      padding: 56px 8% 72px;
+      color: white;
+      background: radial-gradient(circle at top left, var(--mid), var(--dark) 70%);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--light);
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      font-size: clamp(42px, 8vw, 86px);
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: var(--light);
+      font-size: 20px;
+      line-height: 1.8;
+    }
+
+    .upload-card,
+    .comment-card,
+    .photo-card {
+      border: 1px solid rgba(1, 1, 1, 0.16);
+      border-radius: 24px;
+      background: rgba(208, 208, 208, 0.94);
+      box-shadow: 0 24px 80px rgba(1, 1, 1, 0.24);
+      overflow: hidden;
+    }
+
+    .upload-card {
+      padding: 30px;
+      color: var(--dark);
+    }
+
+    .upload-card h2 {
+      margin-bottom: 18px;
+      font-size: 26px;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 8px;
+      color: var(--mid);
+      font-weight: 700;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      color: var(--dark);
+      background: white;
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--dark);
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 16px 20px;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: var(--dark);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: var(--mid);
+    }
+
+    main {
+      padding: 64px 8%;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(30px, 5vw, 48px);
+    }
+
+    .section-title p {
+      max-width: 460px;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .photo-preview {
+      min-height: 260px;
+      padding: 18px;
+      display: flex;
+      align-items: end;
+      background:
+        linear-gradient(145deg, rgba(1, 1, 1, 0.1), rgba(1, 1, 1, 0.58)),
+        var(--light);
+    }
+
+    .photo-card:nth-child(2) .photo-preview {
+      background:
+        linear-gradient(145deg, rgba(85, 85, 85, 0.2), rgba(1, 1, 1, 0.72)),
+        repeating-linear-gradient(45deg, var(--light), var(--light) 20px, #bcbcbc 20px, #bcbcbc 40px);
+    }
+
+    .photo-card:nth-child(3) .photo-preview {
+      background:
+        linear-gradient(145deg, rgba(1, 1, 1, 0.24), rgba(85, 85, 85, 0.86)),
+        radial-gradient(circle, var(--light), var(--mid));
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: white;
+      background: var(--dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .photo-info {
+      padding: 22px;
+    }
+
+    .photo-info h3 {
+      margin-bottom: 10px;
+      font-size: 23px;
+    }
+
+    .photo-info p {
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    .comments {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      margin-top: 64px;
+    }
+
+    .comment-card {
+      padding: 28px;
+    }
+
+    .comment-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .comment {
+      padding: 20px;
+      border-left: 6px solid var(--dark);
+      border-radius: 16px;
+      background: white;
+    }
+
+    .comment strong {
+      color: var(--dark);
+    }
+
+    .comment p {
+      margin-top: 8px;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    footer {
+      padding: 32px 8%;
+      color: var(--light);
+      background: var(--dark);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .comments,
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav,
+      .section-title {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
 <body>
- <div style="
-background-color: rgb(255, 255, 255);
-text-align: center;
-padding: 20px;
+  <header>
+    <nav>
+      <div class="logo">GRAYSHOT</div>
+      <ul class="nav-links">
+        <li><a href="#gallery">照片库</a></li>
+        <li><a href="#upload">发布照片</a></li>
+        <li><a href="#comments">评论</a></li>
+      </ul>
+    </nav>
 
-">
-    <img src="头像.jpg" >
-</div><!-- 第一个盒子     -->>
-    <div style="
-background-color: rgb(255, 255, 255);
-text-align: center;
-padding: 20px;">
-<p>1</p>
-<p>2</p>
-<p>3</p>
-<p>4</p>
-    </div>   <!-- 第二个盒子     -->
+    <section class="hero">
+      <div>
+        <h1>收集、发布并讨论高质感灰阶照片素材</h1>
+        <p>以 #D0D0D0、#555555、#010101 为核心色彩，打造适合设计师、摄影师与内容创作者使用的照片素材共享空间。</p>
+      </div>
+      <form class="upload-card" id="upload">
+        <h2>发布新照片</h2>
+        <label for="title">照片标题</label>
+        <input id="title" type="text" placeholder="例如：城市清晨剪影">
+        <label for="category">素材分类</label>
+        <select id="category">
+          <option>建筑空间</option>
+          <option>人物肖像</option>
+          <option>自然纹理</option>
+          <option>商业背景</option>
+        </select>
+        <label for="description">照片描述</label>
+        <textarea id="description" rows="4" placeholder="写下拍摄故事、授权说明或适用场景"></textarea>
+        <button type="button">上传并发布</button>
+      </form>
+    </section>
+  </header>
 
+  <main>
+    <section id="gallery">
+      <div class="section-title">
+        <h2>精选照片素材</h2>
+        <p>使用沉稳的灰、炭黑与纯黑色调，突出照片素材库的专业感与视觉统一性。</p>
+      </div>
+      <div class="photo-grid">
+        <article class="photo-card">
+          <div class="photo-preview"><span class="tag">#D0D0D0 主色</span></div>
+          <div class="photo-info">
+            <h3>雾面建筑立面</h3>
+            <p>适合用于品牌封面、网页横幅与极简背景，拥有清晰的层次和留白。</p>
+          </div>
+        </article>
+        <article class="photo-card">
+          <div class="photo-preview"><span class="tag">#555555 对比</span></div>
+          <div class="photo-info">
+            <h3>街角光影纹理</h3>
+            <p>高对比的街头素材，可用于海报、社交媒体配图和灵感板收集。</p>
+          </div>
+        </article>
+        <article class="photo-card">
+          <div class="photo-preview"><span class="tag">#010101 质感</span></div>
+          <div class="photo-info">
+            <h3>暗调产品背景</h3>
+            <p>深色视觉聚焦主体，适合产品展示、电商首图和高级感排版。</p>
+          </div>
+        </article>
+      </div>
+    </section>
 
+    <section class="comments" id="comments">
+      <form class="comment-card">
+        <h2>发表评论</h2>
+        <label for="name">昵称</label>
+        <input id="name" type="text" placeholder="你的名字">
+        <label for="comment">评论内容</label>
+        <textarea id="comment" rows="5" placeholder="分享你对这组照片的使用想法"></textarea>
+        <button type="button">提交评论</button>
+      </form>
+      <div class="comment-list">
+        <div class="comment">
+          <strong>摄影师 A</strong>
+          <p>灰阶配色很统一，适合快速筛选商业项目里的背景素材。</p>
+        </div>
+        <div class="comment">
+          <strong>设计师 B</strong>
+          <p>希望后续增加更多自然纹理分类，方便做网页首屏视觉。</p>
+        </div>
+        <div class="comment">
+          <strong>内容创作者 C</strong>
+          <p>评论区能直接交流授权和使用场景，这点非常实用。</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-
-
-    
- <div style="
-background-color: rgb(185, 178, 178);
-text-align: center;
-padding: 20px;">
-<p>我的网站</p>
-<a href="https://www.zhihu.com/">友情链接</a>
-</div>       <!-- 第三个盒子     -->       
+  <footer>
+    <p>© 2026 GRAYSHOT 灰影照片素材库 · 发布照片，分享灵感，留下评论</p>
+  </footer>
 </body>
 </html>
